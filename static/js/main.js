@@ -136,6 +136,25 @@ jQuery(document).ready(function ($) {
   // siteSliderRange();
 
   var siteCarousel = function () {
+    if ($(".hero-slider").length > 0) {
+      $(".hero-slider").owlCarousel({
+        items: 1,
+        loop: true,
+        stagePadding: 0,
+        margin: 0,
+        autoplay: true,
+        autoplayTimeout: 6000,
+        autoplayHoverPause: true,
+        smartSpeed: 1000,
+        nav: true,
+        dots: true,
+        navText: [
+          '<span class="icon-arrow_back">',
+          '<span class="icon-arrow_forward">',
+        ],
+      });
+    }
+
     if ($(".nonloop-block-13").length > 0) {
       $(".nonloop-block-13").owlCarousel({
         center: false,
