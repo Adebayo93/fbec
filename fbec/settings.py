@@ -119,3 +119,14 @@ STATIC_URL = 'static/'
 
 
 STATICFILES_DIRS = [BASE_DIR / 'static']
+
+
+EMAIL_BACKEND = 'django.core.mail.backend.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 587
+EMAIL_HOST_USER = "adebayoolamilekan620@gmail.com"
+EMAIL_HOST_PASSWORD = "cxznnuubaqrruaya"
+EMAIL_USE_TLS = True
+
+
+DEFAULT_FROM_EMAIL = EMAIL_HOST_USER

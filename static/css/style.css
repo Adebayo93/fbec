@@ -9,6 +9,11 @@ body {
   font-weight: 400;
   font-size: 1rem;
 }
+.carousel-item img {
+  height: 600px;
+  object-fit: cover;
+  object-position: top;
+}
 
 ::-moz-selection {
   background: #000;
@@ -2778,8 +2783,6 @@ figure figcaption {
 
 /* New Stye */
 :root {
-  --fbec-green: #008751;
-  --fbec-dark: #005c2e;
   --fbec-gold: #d4af37;
   --fbec-red: #c1121f;
   --fbec-white: #ffffff;
@@ -2876,13 +2879,6 @@ figure figcaption {
   padding: 0;
 }
 
-.fbec-home .hero-banner .hero-slider,
-.fbec-home .hero-banner .owl-stage-outer,
-.fbec-home .hero-banner .owl-stage,
-.fbec-home .hero-banner .owl-item {
-  height: 100%;
-}
-
 .fbec-home .hero-banner {
   position: relative;
 }
@@ -2908,56 +2904,25 @@ figure figcaption {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(0, 0, 0, 0.25) 0%,
-    rgba(0, 0, 0, 0.1) 100%
-  );
+  background: rgba(0, 0, 0, 0.16);
   z-index: 0;
 }
 
 .fbec-home .hero-slide-one {
-  background-image:
-    linear-gradient(
-      90deg,
-      rgba(0, 92, 46, 0.94) 0%,
-      rgba(0, 135, 81, 0.82) 100%
-    ),
-    url("/static/images/car_1.jpg");
+  background: url("../images/car_1.jpg") center center/cover no-repeat;
 }
 
 .fbec-home .hero-slide-two {
-  background-image:
-    linear-gradient(
-      90deg,
-      rgba(0, 92, 46, 0.94) 0%,
-      rgba(0, 135, 81, 0.82) 100%
-    ),
-    url("/static/images/car_2.jpg");
+  background: url("../images/car_2.jpg") center center/cover no-repeat;
 }
 
 .fbec-home .hero-slide-three {
-  background-image:
-    linear-gradient(
-      90deg,
-      rgba(0, 92, 46, 0.94) 0%,
-      rgba(0, 135, 81, 0.82) 100%
-    ),
-    url("/static/images/car_7.jpg");
+  background: url("../images/car_7.jpg") center center/cover no-repeat;
 }
 
 .fbec-home .hero-slide::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(0, 92, 46, 0.88) 0%,
-    rgba(0, 135, 81, 0.72) 100%
-  );
-  z-index: 0;
+  display: none;
 }
-
 .fbec-home .hero-slide .container {
   position: relative;
   z-index: 1;
@@ -2968,7 +2933,7 @@ figure figcaption {
   z-index: 2;
 }
 
-.fbec-home .hero-banner .carousel-indicators [data-bs-target] {
+.fbec-home .hero-banner .carousel-indicators [data-target] {
   width: 10px;
   height: 10px;
   border-radius: 50%;
@@ -3045,8 +3010,8 @@ figure figcaption {
 }
 
 .fbec-home .btn-primary {
-  background: var(--fbec-green);
-  border-color: var(--fbec-green);
+  background: var(--fbec-dark);
+  border-color: var(--fbec-dark);
   border-radius: 999px;
   padding: 0.75rem 1.25rem;
 }
@@ -3095,8 +3060,8 @@ figure figcaption {
 }
 
 .btn-primary {
-  background: var(--fbec-green);
-  border-color: var(--fbec-green);
+  background: var(--fbec-dark);
+  border-color: var(--fbec-dark);
 }
 
 .btn-primary:hover,
@@ -3127,66 +3092,8 @@ figure figcaption {
   background-color: #fff;
 }
 
-.fbec-home .hero-banner .owl-nav {
-  position: absolute;
-  right: 1.5rem;
-  bottom: 1.5rem;
-  display: flex;
-  gap: 0.5rem;
-  z-index: 2;
-}
-
-.fbec-home .hero-banner .owl-nav button {
-  width: 44px;
-  height: 44px;
-  border-radius: 50% !important;
-  background: rgba(255, 255, 255, 0.2) !important;
-  color: #fff !important;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.fbec-home .hero-banner .owl-dots {
-  position: absolute;
-  left: 50%;
-  bottom: 1.5rem;
-  transform: translateX(-50%);
-  z-index: 2;
-}
-
-.fbec-home .hero-banner .owl-dots .owl-dot span {
-  background: rgba(255, 255, 255, 0.55);
-}
-
-.fbec-home .hero-banner .owl-dots .owl-dot.active span {
-  background: #fff;
-}
-
 @media (max-width: 767px) {
   .fbec-home .hero-banner {
     min-height: 78vh;
   }
-}
-.hero-slide {
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  position: relative;
-}
-
-.hero-slide::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(0, 92, 46, 0.94) 0%,
-    rgba(0, 135, 81, 0.82) 100%
-  );
-}
-
-.hero-slide > * {
-  position: relative;
-  z-index: 1;
 }
