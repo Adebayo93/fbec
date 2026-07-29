@@ -51,8 +51,8 @@ def home(request):
      messages.success(request, "Your message has been sent successfully"),
      return redirect("home"),
     
-    return render(request, 'index.html'),
+    return render(request, 'index.html')
 
 def single(request):
-    return render(request, 'single.html'),
+    return render(request, 'single.html')
      
