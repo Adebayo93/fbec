@@ -46,10 +46,10 @@ def home(request):
         from_email=settings.EMAIL_HOST_USER,
         recipient_list=["adebayoolamilekan620@gmail.com"],
         fail_silently=False,
-        ),
+        )
 
-     messages.success(request, "Your message has been sent successfully"),
-     return redirect("home"),
+     messages.success(request, "Your message has been sent successfully")
+     return redirect("home")
     
     return render(request, 'index.html')
 
