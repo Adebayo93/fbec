@@ -26,12 +26,12 @@ SECRET_KEY = 'django-insecure-0#hra!&5rdy1#vb=r)ev#mg-wd=#&m4cwc4+0)d(lp8()*rkej
 DEBUG = True
 
 ALLOWED_HOSTS = [
-    "fbec.onrender.com",
+    "fbec-e6yy.onrender.com",
     "localhost",
     "127.0.0.1",
 ]
 CSRF_TRUSTED_ORIGINS = [
-    "https://fbec.onrender.com",
+    "https://fbec-e6yy.onrender.com",
 ]
 
 
