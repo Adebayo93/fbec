@@ -25,7 +25,14 @@ SECRET_KEY = 'django-insecure-0#hra!&5rdy1#vb=r)ev#mg-wd=#&m4cwc4+0)d(lp8()*rkej
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    "fbec.onrender.com",
+    "localhost",
+    "127.0.0.1",
+]
+CSRF_TRUSTED_ORIGINS = [
+    "https://fbec.onrender.com",
+]
 
 
 # Application definition
@@ -42,6 +49,9 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",  
+    "django.contrib.sessions.middleware.SessionMiddleware",
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -116,6 +126,25 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
 STATIC_URL = 'static/'
+# The modern BASE_DIR path object generated automatically by Django
+# BASE_DIR = Path(_file_).resolve().parent.parent
+
+STATIC_URL = '/static/'
+
+# Gather production assets here (uses slash operator / to join paths)
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+
+# Extra development asset folders
+STATICFILES_DIRS = [
+    BASE_DIR / 'static',
+]
+
+# Modern storage backend config for WhiteNoise
+STORAGES = {
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+    },
+}
 
 
 STATICFILES_DIRS = [BASE_DIR / 'static']
