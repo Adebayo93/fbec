@@ -1,18 +1,24 @@
 from django.shortcuts import render, redirect
-from .models import Contact
+from .models import Contact,Blog
 from django.core.mail import send_mail
 from django.conf import settings
 from django.contrib import messages
 
+
 # Create your views here.
 def home(request):
+    blogs = Blog.objects.order_by('creaated_at')[:3]
 
     if request.method =="POST":
+
+     context = {
+        'blogs' : blogs,
+     }
      first_name= request.POST.get("fname")
      last_name= request.POST.get("lname")
      email = request.POST.get("email")
      subject = request.POST.get("subject")
-     message = request.POST.get("message")
+     message = request.POST.get("messag")
 
 
      # save to database
@@ -51,7 +57,7 @@ def home(request):
      messages.success(request, "Your message has been sent successfully")
      return redirect("home")
     
-    return render(request, 'index.html')
+    return render(request, 'index.html', context)
 
 def single(request):
     return render(request, 'single.html')
