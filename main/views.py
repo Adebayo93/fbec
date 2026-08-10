@@ -57,7 +57,6 @@ Message:
 
         return redirect("home")
 
-    # Context must be outside the POST block
     context = {
         "blogs": blogs,
     }
