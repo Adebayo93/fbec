@@ -60,6 +60,9 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
+MEDIA_URL = "/media/"
+MEDIA_ROOT = BASE_DIR / "media"
+
 ROOT_URLCONF = 'fbec.urls'
 
 TEMPLATES = [
@@ -141,8 +144,11 @@ STATICFILES_DIRS = [
 
 # Modern storage backend config for WhiteNoise
 STORAGES = {
+    "default":{
+        "BACKEND":"django.core.files.storage.FileSystemStorage",
+    },
     "staticfiles": {
-        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+        "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
     },
 }
 

@@ -1,7 +1,20 @@
-from django.urls import path
-from . import views
+
+from django.contrib import admin
+from django.urls import path, include
+from django.conf import settings
+from django.conf.urls.static import static
+
 
 urlpatterns = [
-    path('', views.home, name='home'),
-    path('single/', views.single, name='single'),
+    path("admin/", admin.site.urls),
+    path("", include("main.urls")),
 ]
+
+
+if settings.DEBUG:
+    urlpatterns += static(
+        settings.MEDIA_URL,
+        document_root=settings.MEDIA_ROOT
+    )
+
+
