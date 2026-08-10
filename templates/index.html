@@ -751,104 +751,10 @@
             <strong>Emergency Alert:</strong> Public safety advisories remain
             active in high-risk zones.
           </div>
-          <a href="#news-section">News</a>
-
-          ```html
-<section class="site-section py-5" id="news-section">
-
-    <div class="container">
-
-        <div class="row mb-5 justify-content-center">
-            <div class="col-lg-8 text-center">
-
-                <span class="text-success fw-bold">
-                    LATEST NEWS
-                </span>
-
-                <h2 class="display-5 fw-bold">
-                    News & Updates
-                </h2>
-
-                <p class="text-muted">
-                    Stay informed about FBEC activities,
-                    public safety and community initiatives.
-                </p>
-
-            </div>
-        </div>
-
-
-        <div class="row g-4">
-
-            {% for blog in blogs %}
-
-            <div class="col-md-6 col-lg-4">
-
-                <article class="card h-100 border-0 shadow-sm overflow-hidden">
-
-                    {% if blog.image %}
-
-                    <img
-                        src="{{ blog.image.url }}"
-                        class="card-img-top"
-                        alt="{{ blog.title }}"
-                        style="
-                            height: 230px;
-                            object-fit: cover;
-                        "
-                    >
-
-                    {% endif %}
-
-
-                    <div class="card-body p-4">
-
-                        <span class="badge bg-success mb-3">
-                            {{ blog.category }}
-                        </span>
-
-                        <h3 class="h5 fw-bold">
-                            {{ blog.title }}
-                        </h3>
-
-                        <p class="text-muted">
-                            {{ blog.content|truncatewords:25 }}
-                        </p>
-
-                        <small class="text-muted">
-                            {{ blog.created_at|date:"F d, Y" }}
-                        </small>
-
-                    </div>
-
-                </article>
-
-            </div>
-
-            {% empty %}
-
-            <div class="col-12 text-center">
-
-                <p class="text-muted">
-                    No news articles available yet.
-                </p>
-
-            </div>
-
-            {% endfor %}
-
-        </div>
-
-    </div>
-
-</section>
-```
-
           <a href="#report-section" class="btn btn-outline-light"
             >Get Help Now</a
           >
         </div>
-        
       </section>
 
       <section class="site-section py-5" id="security-section">
@@ -937,79 +843,228 @@
         </div>
       </section>
 
-      <section class="site-section py-5" id="news-section">
-        <div class="container">
-          <div class="row mb-5 justify-content-center">
-            <div class="col-lg-8 text-center">
-              <h2 class="section-title mb-3">Latest News</h2>
-              <p class="lead text-muted">
-                Recent updates on operations, public safety, and community
-                engagement.
-              </p>
-            </div>
-          </div>
+              
+    
+                <section class="site-section bg-light py-5" id="news-section">
+                  <div class="container">
 
-          <div class="row g-4">
-            <article class="col-md-6 col-lg-4" data-aos="fade-up">
-              <div class="news-card p-3 h-100">
-                <img
-                  src="{% static 'images/car_4.jpg' %}"
-                  alt="Upcoming public safety awareness programme"
-                />
-                <div class="p-3">
-                  <h3 class="h5 mb-2">
-                    Public safety awareness programme expands
-                  </h3>
-                  <p class="mb-0">
-                    FBEC is increasing communication with communities across the
-                    federation to improve reporting and prevention.
-                  </p>
+                  <!-- Section Heading -->
+                  <div class="row mb-5 justify-content-center">
+                      <div class="col-lg-8 text-center">
+
+                          <span class="text-success fw-bold text-uppercase">
+                              Latest News
+                          </span>
+
+                          <h2 class="display-5 fw-bold mt-2">
+                              News & Updates
+                </h2>
+
+                <p class="text-muted">
+                    Recent updates on operations, public safety,
+                    community engagement, and national security.
+                </p>
+
+            </div>
+        </div>
+
+
+                  <!-- Blog Posts -->
+                  <div class="row g-4">
+
+                      {% for blog in blogs %}
+
+                      <div class="col-md-6 col-lg-4">
+
+                          <article class="card h-100 border-0 shadow-sm overflow-hidden">
+
+                              <!-- Blog Image -->
+                    {% if blog.image %}
+                        <img
+                            src="{{ blog.image.url }}"
+                            class="card-img-top"
+                            alt="{{ blog.title }}"
+                            style="height: 230px; object-fit: cover;"
+                        >
+                    {% else %}
+                        <div
+                            class="bg-secondary d-flex align-items-center justify-content-center"
+                            style="height: 230px;"
+                        >
+                            <span class="text-white">
+                                No image available
+                            </span>
+                        </div>
+                    {% endif %}
+
+
+                    <!-- Blog Content -->
+                    <div class="card-body p-4">
+
+                        <!-- Category -->
+                        <span class="badge bg-success mb-3">
+                            {{ blog.category }}
+                        </span>
+
+                        <!-- Title -->
+                        <h3 class="h5 fw-bold">
+                            {{ blog.title }}
+                        </h3>
+
+                        <!-- Date & Author -->
+                        <div class="small text-muted mb-3">
+                            <span>
+                                {{ blog.created_at|date:"F d, Y" }}
+                            </span>
+
+                            <span class="mx-2">•</span>
+
+                            <span>
+                                {{ blog.author }}
+                            </span>
+                        </div>
+
+                        <!-- Blog Preview -->
+                        <p class="text-muted">
+                            {{ blog.content|truncatewords:25 }}
+                        </p>
+
+                        <!-- Read More -->
+                      
+                  <button
+                     type="button"
+                     class="btn btn-outline-success btn-sm"
+                     data-bs-toggle="modal"
+                     data-bs-target="#blogModal{{ blog.id }}"
+>
+                         Read More
+                  </button>
+
+
+                  <!-- Blog Modal -->
+                <div
+                  class="modal fade"
+                  id="blogModal{{ blog.id }}"
+                  tabindex="-1"
+                  aria-labelledby="blogModalLabel{{ blog.id }}"
+                  aria-hidden="true"
+              >
+                  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+
+                    <div class="modal-content">
+
+                        <!-- Modal Header -->
+                        <div class="modal-header">
+
+                            <h5
+                                class="modal-title fw-bold"
+                                id="blogModalLabel{{ blog.id }}"
+                            >
+                                {{ blog.title }}
+                            </h5>
+
+                            <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                ></button>
+
+                  </div>
+
+
+                    <!-- Modal Body -->
+                    <div class="modal-body">
+
+                        {% if blog.image %}
+                            <img
+                                src="{{ blog.image.url }}"
+                                alt="{{ blog.title }}"
+                               class="img-fluid rounded mb-4"
+                               style="width: 100%; max-height: 400px; object-fit: cover;"
+                    >
+                             {% endif %}
+
+
+                <!-- Category -->
+                <span class="badge bg-success mb-3">
+                    {{ blog.category }}
+                </span>
+
+
+                <!-- Title -->
+                <h2 class="fw-bold mb-3">
+                    {{ blog.title }}
+                </h2>
+
+
+                <!-- Author & Date -->
+                <p class="text-muted small mb-4">
+                    By {{ blog.author }}
+                    &nbsp; • &nbsp;
+                    {{ blog.created_at|date:"F d, Y" }}
+                </p>
+
+
+                <!-- Full Article -->
+                <div class="blog-content">
+                    {{ blog.content|linebreaks }}
                 </div>
-              </div>
-            </article>
-            <article
-              class="col-md-6 col-lg-4"
-              data-aos="fade-up"
-              data-aos-delay="100"
-            >
-              <div class="news-card p-3 h-100">
-                <img
-                  src="{% static 'images/car_5.jpg' %}"
-                  alt="Rapid response team deployment update"
-                />
-                <div class="p-3">
-                  <h3 class="h5 mb-2">
-                    Rapid response capability strengthened
-                  </h3>
-                  <p class="mb-0">
-                    Additional coordination and support units are now active to
-                    improve operational readiness in priority regions.
-                  </p>
+
+            </div>
+
+
+            <!-- Modal Footer -->
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="btn btn-success"
+                    data-bs-dismiss="modal"
+                >
+                    Close
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+```
+
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            {% empty %}
+
+            <!-- No Blogs -->
+            <div class="col-12 text-center">
+
+                <div class="py-5">
+                    <h3 class="h5">
+                        No news articles available yet.
+                    </h3>
+
+                    <p class="text-muted">
+                        New FBEC updates will appear here.
+                    </p>
                 </div>
-              </div>
-            </article>
-            <article
-              class="col-md-6 col-lg-4"
-              data-aos="fade-up"
-              data-aos-delay="200"
-            >
-              <div class="news-card p-3 h-100">
-                <img
-                  src="{% static 'images/car_6.webp' %}"
-                  alt="Community coordination and reporting initiative"
-                />
-                <div class="p-3">
-                  <h3 class="h5 mb-2">Community coordination gains momentum</h3>
-                  <p class="mb-0">
-                    Local leaders and residents continue to play a vital role in
-                    early warning and public safety reporting.
-                  </p>
-                </div>
-              </div>
-            </article>
-          </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
         </div>
       </section>
+```
+
 
       <section
         class="site-section py-5 bg-light"
@@ -1176,5 +1231,6 @@
         $("#heroCarousel").carousel({ interval: 5000, pause: false });
       });
     </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
   </body>
 </html>
