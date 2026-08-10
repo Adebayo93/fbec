@@ -5,12 +5,9 @@ from django.conf import settings
 from django.contrib import messages
 
 
-def home(request):
-
-    # Get the latest 3 blog posts
+def blog_list(request):
     blogs = Blog.objects.order_by("-created_at")[:3]
 
-    # Handle contact form
     if request.method == "POST":
 
         first_name = request.POST.get("fname")
@@ -19,7 +16,7 @@ def home(request):
         subject = request.POST.get("subject")
         message = request.POST.get("message")
 
-        # Save contact to database
+        
         Contact.objects.create(
             first_name=first_name,
             last_name=last_name,
@@ -28,7 +25,7 @@ def home(request):
             message=message,
         )
 
-        # Send email
+    
         send_mail(
             subject=f"FBEC contact: {subject}",
             message=f"""
@@ -57,9 +54,10 @@ Message:
 
         return redirect("home")
 
+
     context = {
         "blogs": blogs,
     }
 
-    return render(request, "index.html", context)
+    return render(request, "blog_list.html", context)
 

@@ -1,0 +1,288 @@
+```html
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FBEC News & Updates</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+</head>
+
+<body>
+
+<!-- =========================
+     HEADER
+========================= -->
+<header class="py-4 border-bottom bg-white">
+    <div class="container">
+
+        <div class="d-flex align-items-center justify-content-between">
+
+            <a href="{% url 'home' %}" class="text-decoration-none">
+
+                <div class="d-flex align-items-center">
+
+                    <img
+                        src="{% static 'logo.png' %}"
+                        alt="FBEC Logo"
+                        style="width: 55px; height: 55px; object-fit: contain;"
+                        class="me-3"
+                    >
+
+                    <div>
+                        <h5 class="mb-0 fw-bold">
+                            FBEC
+                        </h5>
+
+                        <small class="text-muted">
+                            Federal Banditry Eradication Commission
+                        </small>
+                    </div>
+
+                </div>
+
+            </a>
+
+            <a href="{% url 'home' %}" class="btn btn-outline-success">
+                Back to Home
+            </a>
+
+        </div>
+
+    </div>
+</header>
+
+
+<!-- =========================
+     NEWS HEADER
+========================= -->
+<section class="py-5 bg-light">
+
+    <div class="container text-center">
+
+        <span class="text-success fw-bold text-uppercase">
+            FBEC News
+        </span>
+
+        <h1 class="display-5 fw-bold mt-2">
+            Latest News & Updates
+        </h1>
+
+        <p class="text-muted mx-auto" style="max-width: 700px;">
+            Stay informed with the latest news, public safety updates,
+            community engagement activities, and operational information.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     ALL BLOG POSTS
+========================= -->
+<section class="py-5">
+
+    <div class="container">
+
+        <div class="row g-4">
+
+            {% for blog in blogs %}
+
+            <div class="col-md-6 col-lg-4">
+
+                <article class="card h-100 border-0 shadow-sm overflow-hidden">
+
+                    <!-- Image -->
+                    {% if blog.image %}
+
+                    <img
+                        src="{{ blog.image.url }}"
+                        class="card-img-top"
+                        alt="{{ blog.title }}"
+                        style="height: 230px; object-fit: cover;"
+                    >
+
+                    {% else %}
+
+                    <div
+                        class="d-flex align-items-center justify-content-center bg-light"
+                        style="height: 230px;"
+                    >
+                        <strong class="text-muted">
+                            FBEC News
+                        </strong>
+                    </div>
+
+                    {% endif %}
+
+
+                    <!-- Content -->
+                    <div class="card-body p-4">
+
+                        <span class="badge bg-success mb-3">
+                            {{ blog.category }}
+                        </span>
+
+                        <h2 class="h5 fw-bold">
+                            {{ blog.title }}
+                        </h2>
+
+                        <p class="small text-muted mb-3">
+
+                            By {{ blog.author }}
+
+                            <span class="mx-2">•</span>
+
+                            {{ blog.created_at|date:"F d, Y" }}
+
+                        </p>
+
+                        <p class="text-muted">
+                            {{ blog.content|truncatewords:30 }}
+                        </p>
+
+                        <!-- Read More -->
+                        <button
+                            type="button"
+                            class="btn btn-outline-success btn-sm"
+                            data-bs-toggle="modal"
+                            data-bs-target="#blogModal{{ blog.id }}"
+                        >
+                            Read More
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- =========================
+                     BLOG MODAL
+                ========================= -->
+
+                <div
+                    class="modal fade"
+                    id="blogModal{{ blog.id }}"
+                    tabindex="-1"
+                    aria-hidden="true"
+                >
+
+                    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+
+                        <div class="modal-content">
+
+                            <div class="modal-header">
+
+                                <h5 class="modal-title fw-bold">
+                                    {{ blog.title }}
+                                </h5>
+
+                                <button
+                                    type="button"
+                                    class="btn-close"
+                                    data-bs-dismiss="modal"
+                                ></button>
+
+                            </div>
+
+
+                            <div class="modal-body">
+
+                                {% if blog.image %}
+
+                                <img
+                                    src="{{ blog.image.url }}"
+                                    alt="{{ blog.title }}"
+                                    class="img-fluid rounded mb-4"
+                                    style="width:100%; max-height:400px; object-fit:cover;"
+                                >
+
+                                {% endif %}
+
+
+                                <span class="badge bg-success mb-3">
+                                    {{ blog.category }}
+                                </span>
+
+
+                                <h2 class="fw-bold">
+                                    {{ blog.title }}
+                                </h2>
+
+
+                                <p class="text-muted small">
+
+                                    By {{ blog.author }}
+
+                                    <span class="mx-2">•</span>
+
+                                    {{ blog.created_at|date:"F d, Y" }}
+
+                                </p>
+
+
+                                <div class="mt-4">
+
+                                    {{ blog.content|linebreaks }}
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="modal-footer">
+
+                                <button
+                                    type="button"
+                                    class="btn btn-success"
+                                    data-bs-dismiss="modal"
+                                >
+                                    Close
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <div class="col-12 text-center py-5">
+
+                    <h3>
+                        No news available
+                    </h3>
+
+                    <p class="text-muted">
+                        New FBEC updates will appear here.
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Bootstrap JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
+```
