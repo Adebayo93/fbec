@@ -1,288 +1,443 @@
-```html
 {% load static %}
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>FBEC News & Updates</title>
+    <title>FBEC | News & Updates</title>
 
     <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
-        rel="stylesheet"
-    >
-</head>
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
 
-<body>
+    <style>
 
-<!-- =========================
-     HEADER
-========================= -->
-<header class="py-4 border-bottom bg-white">
-    <div class="container">
+      body {
+          background: #f8f9fa;
+      }
 
+      /* Header */
+
+      .site-header {
+          background: #439738;
+          border-bottom: 1px solid #e5e5e5;
+      }
+
+      .logo {
+          width: 55px;
+          height: 55px;
+          object-fit: contain;
+
+      }
+
+
+      /* News Hero */
+
+      .news-hero {
+          padding: 80px 0;
+          background: #30744d;
+      }
+
+      .news-hero h1 {
+          font-weight: 800;
+      }
+
+
+
+
+      .blog-card {
+          border: none;
+          border-radius: 12px;
+          overflow: hidden;
+          background: #ffffff;
+          transition: all 0.3s ease;
+      }
+
+      .blog-card:hover {
+          transform: translateY(-6px);
+          box-shadow: 0 15px 35px rgba(0, 0, 0, 0.10) !important;
+      }
+
+      .blog-image {
+          width: 100%;
+          height: 230px;
+          object-fit: cover;
+      }
+
+      .blog-card .card-body {
+          display: flex;
+          flex-direction: column;
+      }
+
+      .blog-description {
+          line-height: 1.7;
+      }
+
+
+      /* Category */
+
+      .blog-category {
+          display: inline-block;
+          background: #198754;
+          color: #ffffff;
+          padding: 6px 12px;
+          border-radius: 30px;
+          font-size: 12px;
+          font-weight: 600;
+      }
+
+
+      /* Modal */
+
+      .modal-image {
+          width: 100%;
+          max-height: 430px;
+          object-fit: cover;
+          border-radius: 10px;
+      }
+
+      .article-content {
+          line-height: 1.9;
+          color: #555;
+          font-size: 16px;
+      }
+
+
+      /* Footer */
+
+      .site-footer {
+          background: #111111;
+          color: #ffffff;
+      }
+
+      .footer-logo {
+          width: 50px;
+          height: 50px;
+          object-fit: contain;
+          <img src="{% static 'fbec-logo.png' %}" alt="FBEC Logo" class="footer-logo me-3" >
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="site-header py-3">
+      <div class="container">
         <div class="d-flex align-items-center justify-content-between">
+          <a href="{% url 'home' %}" class="text-decoration-none text-dark">
+            <div class="d-flex align-items-center">
+              <img
+                src="{% static 'fbec-logo.png' %}"
+                alt="FBEC Logo"
+                class="logo me-3"
+              />
 
-            <a href="{% url 'home' %}" class="text-decoration-none">
+              <div>
+                <h5 class="mb-0 fw-bold">FBEC</h5>
 
-                <div class="d-flex align-items-center">
+                <small class="text-muted">
+                  Federal Banditry Eradication Commission
+                </small>
+              </div>
+            </div>
+          </a>
 
-                    <img
-                        src="{% static 'logo.png' %}"
-                        alt="FBEC Logo"
-                        style="width: 55px; height: 55px; object-fit: contain;"
-                        class="me-3"
-                    >
+          <a href="{% url 'home' %}" class="btn btn-outline-success">
+            ← Back to Home
+          </a>
+        </div>
+      </div>
+    </header>
 
-                    <div>
-                        <h5 class="mb-0 fw-bold">
-                            FBEC
-                        </h5>
+    <section class="news-hero">
+      <div class="container">
+        <div class="row justify-content-center text-center">
+          <div class="col-lg-8">
+            <span class="text-success fw-bold text-uppercase"> FBEC News </span>
 
-                        <small class="text-muted">
-                            Federal Banditry Eradication Commission
-                        </small>
-                    </div>
+            <h1 class="display-5 mt-2">Latest News & Updates</h1>
 
-                </div>
+            <p class="lead text-muted mt-3">
+              Stay informed about FBEC operations, public safety initiatives,
+              community engagement, and national security developments.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            </a>
+    <section class="py-5">
+      <div class="container">
+        <div class="row mb-5">
+          <div class="col-lg-8">
+            <span class="text-success fw-bold text-uppercase">
+              News & Updates
+            </span>
 
-            <a href="{% url 'home' %}" class="btn btn-outline-success">
-                Back to Home
-            </a>
+            <h2 class="fw-bold mt-2">Latest from FBEC</h2>
 
+            <p class="text-muted">
+              Read the latest information and updates from the Federal Banditry
+              Eradication Commission.
+            </p>
+          </div>
         </div>
 
-    </div>
-</header>
-
-
-<!-- =========================
-     NEWS HEADER
-========================= -->
-<section class="py-5 bg-light">
-
-    <div class="container text-center">
-
-        <span class="text-success fw-bold text-uppercase">
-            FBEC News
-        </span>
-
-        <h1 class="display-5 fw-bold mt-2">
-            Latest News & Updates
-        </h1>
-
-        <p class="text-muted mx-auto" style="max-width: 700px;">
-            Stay informed with the latest news, public safety updates,
-            community engagement activities, and operational information.
-        </p>
-
-    </div>
-
-</section>
-
-
-<!-- =========================
-     ALL BLOG POSTS
-========================= -->
-<section class="py-5">
-
-    <div class="container">
-
         <div class="row g-4">
+          {% for blog in blogs %}
 
-            {% for blog in blogs %}
+          <div class="col-md-6 col-lg-4">
+            <article class="card blog-card h-100 shadow-sm">
+              {% if blog.image %}
 
-            <div class="col-md-6 col-lg-4">
+              <img
+                src="{{ blog.image.url }}"
+                class="blog-image"
+                alt="{{ blog.title }}"
+              />
 
-                <article class="card h-100 border-0 shadow-sm overflow-hidden">
+              {% else %}
 
-                    <!-- Image -->
-                    {% if blog.image %}
+              <div
+                class="blog-image bg-light d-flex align-items-center justify-content-center"
+              >
+                <strong class="text-muted"> FBEC NEWS </strong>
+              </div>
 
-                    <img
-                        src="{{ blog.image.url }}"
-                        class="card-img-top"
-                        alt="{{ blog.title }}"
-                        style="height: 230px; object-fit: cover;"
-                    >
+              {% endif %}
 
-                    {% else %}
-
-                    <div
-                        class="d-flex align-items-center justify-content-center bg-light"
-                        style="height: 230px;"
-                    >
-                        <strong class="text-muted">
-                            FBEC News
-                        </strong>
-                    </div>
-
-                    {% endif %}
-
-
-                    <!-- Content -->
-                    <div class="card-body p-4">
-
-                        <span class="badge bg-success mb-3">
-                            {{ blog.category }}
-                        </span>
-
-                        <h2 class="h5 fw-bold">
-                            {{ blog.title }}
-                        </h2>
-
-                        <p class="small text-muted mb-3">
-
-                            By {{ blog.author }}
-
-                            <span class="mx-2">•</span>
-
-                            {{ blog.created_at|date:"F d, Y" }}
-
-                        </p>
-
-                        <p class="text-muted">
-                            {{ blog.content|truncatewords:30 }}
-                        </p>
-
-                        <!-- Read More -->
-                        <button
-                            type="button"
-                            class="btn btn-outline-success btn-sm"
-                            data-bs-toggle="modal"
-                            data-bs-target="#blogModal{{ blog.id }}"
-                        >
-                            Read More
-                        </button>
-
-                    </div>
-
-                </article>
-
-
-                <!-- =========================
-                     BLOG MODAL
-                ========================= -->
-
-                <div
-                    class="modal fade"
-                    id="blogModal{{ blog.id }}"
-                    tabindex="-1"
-                    aria-hidden="true"
-                >
-
-                    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
-
-                        <div class="modal-content">
-
-                            <div class="modal-header">
-
-                                <h5 class="modal-title fw-bold">
-                                    {{ blog.title }}
-                                </h5>
-
-                                <button
-                                    type="button"
-                                    class="btn-close"
-                                    data-bs-dismiss="modal"
-                                ></button>
-
-                            </div>
-
-
-                            <div class="modal-body">
-
-                                {% if blog.image %}
-
-                                <img
-                                    src="{{ blog.image.url }}"
-                                    alt="{{ blog.title }}"
-                                    class="img-fluid rounded mb-4"
-                                    style="width:100%; max-height:400px; object-fit:cover;"
-                                >
-
-                                {% endif %}
-
-
-                                <span class="badge bg-success mb-3">
-                                    {{ blog.category }}
-                                </span>
-
-
-                                <h2 class="fw-bold">
-                                    {{ blog.title }}
-                                </h2>
-
-
-                                <p class="text-muted small">
-
-                                    By {{ blog.author }}
-
-                                    <span class="mx-2">•</span>
-
-                                    {{ blog.created_at|date:"F d, Y" }}
-
-                                </p>
-
-
-                                <div class="mt-4">
-
-                                    {{ blog.content|linebreaks }}
-
-                                </div>
-
-                            </div>
-
-
-                            <div class="modal-footer">
-
-                                <button
-                                    type="button"
-                                    class="btn btn-success"
-                                    data-bs-dismiss="modal"
-                                >
-                                    Close
-                                </button>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
+              <div class="card-body p-4">
+                <div class="mb-3">
+                  <span class="blog-category"> {{ blog.category }} </span>
                 </div>
 
+                <h3 class="h5 fw-bold">{{ blog.title }}</h3>
+
+                <p class="small text-muted mb-3">
+                  By {{ blog.author }}
+
+                  <span class="mx-2"> • </span>
+
+                  {{ blog.created_at|date:"F d, Y" }}
+                </p>
+
+                <p class="text-muted blog-description">
+                  {{ blog.content|truncatewords:30 }}
+                </p>
+
+                <div class="mt-auto pt-3">
+                  <button
+                    type="button"
+                    class="btn btn-outline-success"
+                    data-bs-toggle="modal"
+                    data-bs-target="#blogModal{{ blog.id }}"
+                  >
+                    Read More →
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div
+            class="modal fade"
+            id="blogModal{{ blog.id }}"
+            tabindex="-1"
+            aria-labelledby="blogModalLabel{{ blog.id }}"
+            aria-hidden="true"
+          >
+            <div
+              class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable"
+            >
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h5
+                    class="modal-title fw-bold"
+                    id="blogModalLabel{{ blog.id }}"
+                  >
+                    {{ blog.title }}
+                  </h5>
+
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                  ></button>
+                </div>
+
+                <div class="modal-body p-4 p-lg-5">
+                  {% if blog.image %}
+
+                  <img
+                    src="{{ blog.image.url }}"
+                    alt="{{ blog.title }}"
+                    class="modal-image mb-4"
+                  />
+
+                  {% endif %}
+
+                  <span class="blog-category"> {{ blog.category }} </span>
+
+                  <h2 class="fw-bold mt-3">{{ blog.title }}</h2>
+
+                  <p class="text-muted small">
+                    By {{ blog.author }}
+
+                    <span class="mx-2"> • </span>
+
+                    {{ blog.created_at|date:"F d, Y" }}
+                  </p>
+
+                  <hr />
+
+                  <div class="article-content mt-4">
+                    {{ blog.content|linebreaks }}
+                  </div>
+                </div>
+
+                <div class="modal-footer">
+                  <button
+                    type="button"
+                    class="btn btn-success"
+                    data-bs-dismiss="modal"
+                  >
+                    Close Article
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
             {% empty %}
 
-                <div class="col-12 text-center py-5">
+    <div class="col-12">
+        <div class="text-center bg-white rounded-4 shadow-sm p-5">
+            <h3 class="fw-bold">No News Available</h3>
 
-                    <h3>
-                        No news available
-                    </h3>
+            <p class="text-muted">
+                New FBEC news and updates will appear here.
+            </p>
 
-                    <p class="text-muted">
-                        New FBEC updates will appear here.
-                    </p>
+            <a href="{% url 'home' %}" class="btn btn-success">
+                Back to Home
+            </a>
+        </div>
+    </div>
 
-                </div>
+{% endfor %}
+
+
+<!-- Pagination -->
+{% if page_obj.has_other_pages %}
+    <nav aria-label="Blog pagination" class="mt-5">
+        <ul class="pagination justify-content-center">
+
+            {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a class="page-link"
+                       href="?page={{ page_obj.previous_page_number }}">
+                        Previous
+                    </a>
+                </li>
+            {% endif %}
+
+            {% for num in page_obj.paginator.page_range %}
+
+                {% if page_obj.number == num %}
+                    <li class="page-item active">
+                        <span class="page-link bg-success border-success">
+                            {{ num }}
+                        </span>
+                    </li>
+                {% else %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ num }}">
+                            {{ num }}
+                        </a>
+                    </li>
+                {% endif %}
 
             {% endfor %}
 
+            {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link"
+                       href="?page={{ page_obj.next_page_number }}">
+                        Next
+                    </a>
+                </li>
+            {% endif %}
+
+        </ul>
+    </nav>
+{% endif %}
+          
+                   
+        </div>
+     
+    </section>
+
+    <footer class="site-footer py-5">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <div class="d-flex align-items-center mb-3">
+              <img
+                src="{% static 'logo.png' %}"
+                alt="FBEC Logo"
+                class="footer-logo me-3"
+              />
+
+              <div>
+                <h5 class="mb-0">FBEC</h5>
+
+                <small class="text-white-50">
+                  Federal Banditry Eradication Commission
+                </small>
+              </div>
+            </div>
+
+            <p class="text-white-50 mb-0">
+              Protecting communities through coordinated response, trusted
+              communication, public safety initiatives, and national security
+              collaboration.
+            </p>
+          </div>
+
+          <div class="col-lg-6 text-lg-end">
+            <h6 class="fw-bold">Quick Links</h6>
+
+            <a
+              href="{% url 'home' %}"
+              class="text-white-50 text-decoration-none"
+            >
+              Home
+            </a>
+
+            <span class="mx-2 text-white-50"> | </span>
+
+            <a
+              href="{% url 'blog_list' %}"
+              class="text-white-50 text-decoration-none"
+            >
+              News
+            </a>
+          </div>
         </div>
 
-    </div>
+        <hr class="border-secondary my-4" />
 
-</section>
+        <div class="text-center">
+          <small class="text-white-50">
+            © {% now "Y" %} FBEC. All rights reserved.
+          </small>
+        </div>
+      </div>
+    </footer>
 
-
-<!-- Bootstrap JavaScript -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-
-</body>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
 </html>
-```
